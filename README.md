@@ -12,6 +12,6 @@ Expected on execution:
 
 - `window.__CLD_XSS__` is set with the page origin.
 - `document.title` is rewritten.
-- A red banner `#cld-xss-marker` is injected.
+- An `alert()` box shows the executing origin and `document.domain`.
 - Optionally, `window.__CLD_CONSOLE__` holds the result of a credentialed
   same-site request, when the visitor has a session on that host.
